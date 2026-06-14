@@ -1,0 +1,20 @@
+package com.example.demo.controller;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class TimeController {
+
+    @GetMapping("/time")
+    public String getCurrentTime() {
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+
+        return "Current Time: " +
+                LocalDateTime.now().format(formatter);
+    }
+}
